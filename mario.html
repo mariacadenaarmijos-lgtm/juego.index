@@ -1,0 +1,97 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Mario + PokeAPI + Lluvia Realista</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🎮 Mi Juego Maria Cadena</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="juego">Juego</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="pokemon">PokeAPI</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="lluvia">Lluvia Realista</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <div class="main-container">
+        <!-- Sección Juego Mario -->
+        <section id="juego" class="section active">
+            <div class="section-header">
+                <h1>🍄 Juego Mario</h1>
+                <p>Usa las flechas para mover y ESPACIO para saltar</p>
+            </div>
+            <div id="gameContainer" class="game-container">
+                <canvas id="gameCanvas" width="800" height="400"></canvas>
+            </div>
+            <div class="game-info">
+                <p id="gameScore">Puntuación: 0</p>
+                <button id="restartBtn" class="btn">Reiniciar</button>
+            </div>
+        </section>
+
+        <!-- Sección PokeAPI -->
+        <section id="pokemon" class="section">
+            <div class="section-header">
+                <h1>🔴 PokeAPI - Pokédex</h1>
+                <p>Busca y descubre Pokémon</p>
+            </div>
+            <div class="pokemon-search">
+                <input 
+                    type="text" 
+                    id="pokemonInput" 
+                    placeholder="Ingresa nombre o número de Pokémon..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="btn">Buscar</button>
+                <button id="randomBtn" class="btn btn-secondary">Aleatorio</button>
+            </div>
+            <div id="pokemonContainer" class="pokemon-container">
+                <div class="pokemon-card-placeholder">
+                    <p>Busca un Pokémon para comenzar...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Lluvia Realista -->
+        <section id="lluvia" class="section">
+            <div class="section-header">
+                <h1>🌧️ Lluvia Realista</h1>
+                <p>Una animación de lluvia interactiva y realista</p>
+            </div>
+            <div class="rain-controls">
+                <label for="rainIntensity">Intensidad: </label>
+                <input 
+                    type="range" 
+                    id="rainIntensity" 
+                    min="10" 
+                    max="200" 
+                    value="100" 
+                    class="slider"
+                >
+                <span id="intensityValue">100</span>
+                <button id="toggleRain" class="btn">Pausar/Reanudar</button>
+            </div>
+            <canvas id="rainCanvas" class="rain-canvas"></canvas>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="game.js"></script>
+    <script src="pokemon.js"></script>
+    <script src="rain.js"></script>
+</body>
+</html>
